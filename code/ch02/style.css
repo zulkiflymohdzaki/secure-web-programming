@@ -1,0 +1,36 @@
+:root {
+  --brand: #1f4e79;
+  --text: #222222;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  max-width: 40rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+label { display: block; margin-bottom: 0.25rem; }
+
+input:not([type="radio"], [type="checkbox"]), select, textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #888888;
+  border-radius: 4px;
+}
+
+button {
+  background: var(--brand);
+  color: #ffffff;
+  border: 0;
+  border-radius: 4px;
+  padding: 0.6rem 1.2rem;
+}
+
+.error { color: #a40000; font-weight: bold; }
+.ok { color: #1b5e20; font-weight: bold; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #999999; padding: 0.4rem; text-align: left; }
+
+*, ::before, ::after { box-sizing: border-box; }

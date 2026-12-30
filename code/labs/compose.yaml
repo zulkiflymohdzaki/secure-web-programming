@@ -1,0 +1,23 @@
+# Chapter examples and vulnerable labs. Never publish this port to a network.
+services:
+  web:
+    build: .
+    ports: ["127.0.0.1:8081:80"]
+    volumes:
+      - "..:/code:ro"
+      - "./files:/code/labs/files"
+    environment:
+      LAB_CONTAINER: "1"
+      DB_HOST: db
+      DB_USER: lab_user
+      DB_PASS: lab-only-password
+      LAB_USER: lab_user
+      LAB_PASS: lab-only-password
+  db:
+    image: mysql:9.7
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - "../ch04/setup.sql:/docker-entrypoint-initdb.d/1-setup.sql:ro"
+      - "./lab.sql:/docker-entrypoint-initdb.d/2-lab.sql:ro"
+      - "./init.sql:/docker-entrypoint-initdb.d/3-init.sql:ro"

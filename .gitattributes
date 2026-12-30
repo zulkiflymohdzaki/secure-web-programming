@@ -1,0 +1,2 @@
+# Keep Unix line endings, so that the containers also work on Windows.
+* text=auto eol=lf

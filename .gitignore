@@ -1,0 +1,4 @@
+# Passwords and uploaded files stay out of the repository.
+.env
+code/labs/files/*
+!.gitkeep

@@ -1,0 +1,25 @@
+services:
+  web:
+    build: .
+    ports: ["127.0.0.1:8080:80"]
+    volumes:
+      - "./:/var/www/app:ro"
+      - "storage:/var/www/app/storage"
+    environment:
+      DB_HOST: db
+      DB_NAME: campus_rooms
+      DB_USER: booking_app
+      DB_PASS: ${DB_PASS}
+  db:
+    image: mysql:9.7
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: campus_rooms
+      MYSQL_USER: booking_app
+      MYSQL_PASSWORD: ${DB_PASS}
+    volumes:
+      - "dbdata:/var/lib/mysql"
+      - "./sql:/docker-entrypoint-initdb.d:ro"
+volumes:
+  dbdata:
+  storage:

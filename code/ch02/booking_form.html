@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a room</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Book a room</h1>
+    <form action="booking_get.php" method="get">
+      <p>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email"
+               required maxlength="254" autocomplete="email">
+      </p>
+      <p>
+        <label for="room">Room</label>
+        <select id="room" name="room" required>
+          <option value="">Choose a room</option>
+          <option value="1">Discussion Room A</option>
+          <option value="2">Discussion Room B</option>
+          <option value="3">Computer Lab 3</option>
+        </select>
+      </p>
+      <p>
+        <label for="date">Date</label>
+        <input type="date" id="date" name="date" required>
+      </p>
+      <fieldset>
+        <legend>Slot</legend>
+        <label><input type="radio" name="slot" value="am" required>
+          Morning</label>
+        <label><input type="radio" name="slot" value="pm">
+          Afternoon</label>
+      </fieldset>
+      <p>
+        <label><input type="checkbox" name="agree" value="yes" required>
+          I agree to the room rules</label>
+      </p>
+      <button type="submit">Book</button>
+    </form>
+  </main>
+</body>
+</html>

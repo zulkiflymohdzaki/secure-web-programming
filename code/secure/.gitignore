@@ -1,0 +1,4 @@
+config/.env
+storage/uploads/*
+storage/logs/*
+.env
